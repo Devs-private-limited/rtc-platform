@@ -1,0 +1,46 @@
+{
+  "name": "rtcexpress-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for RTCExpress: lets AI coding assistants (Claude, Cursor, VS Code) add and debug voice calls, video calls and in-app chat.",
+  "type": "module",
+  "bin": {
+    "rtcexpress-mcp": "bin/rtcexpress-mcp.js"
+  },
+  "files": [
+    "bin",
+    "src/server.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test src/server.test.js"
+  },
+  "license": "MIT",
+  "author": "Devsquare Labs <support@devsquarelabs.com>",
+  "homepage": "https://rtc.devsquarelabs.com",
+  "bugs": {
+    "url": "https://github.com/Devs-private-limited/rtcexpress-guides/issues",
+    "email": "support@devsquarelabs.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Devs-private-limited/rtc-platform.git",
+    "directory": "packages/mcp"
+  },
+  "mcpName": "io.github.Devs-private-limited/rtcexpress",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "rtcexpress",
+    "webrtc",
+    "voice-call",
+    "video-call",
+    "chat",
+    "claude",
+    "cursor"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}
