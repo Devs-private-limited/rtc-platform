@@ -1,0 +1,38 @@
+# Publishes packages/mcp (npm: rtcexpress-mcp) when its version changes on main,
+# or by hand from the Actions tab. Needs the repository secret NPM_TOKEN
+# (an npm "Automation" or granular token that can publish rtcexpress-mcp).
+name: Publish rtcexpress-mcp
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [packages/mcp/package.json]
+
+permissions:
+  contents: read
+  id-token: write # npm provenance
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - name: Test
+        working-directory: packages/mcp
+        run: npm test
+      - name: Publish if this version is not on npm yet
+        working-directory: packages/mcp
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if npm view "rtcexpress-mcp@$VERSION" version >/dev/null 2>&1; then
+            echo "rtcexpress-mcp@$VERSION is already on npm; nothing to do."
+          else
+            npm publish --provenance --access public
+          fi
