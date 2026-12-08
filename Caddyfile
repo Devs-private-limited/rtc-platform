@@ -18,6 +18,18 @@
 {$DOMAIN} {$LEGACY_DOMAIN} {
 	encode zstd gzip
 
+	# This host is the API, not a website. Keep search engines out so example
+	# URLs from the docs (/v1/token, /v1/rooms/...) stop showing up as 401/404
+	# errors in Search Console. The marketing site lives on rtc.devsquarelabs.com.
+	handle /robots.txt {
+		header Content-Type "text/plain; charset=utf-8"
+		header Cache-Control "public, max-age=86400"
+		respond "User-agent: *
+Disallow: /
+" 200
+	}
+	header X-Robots-Tag "noindex, nofollow"
+
 	# Signaling REST API
 	handle /v1/* {
 		reverse_proxy signaling:4000
